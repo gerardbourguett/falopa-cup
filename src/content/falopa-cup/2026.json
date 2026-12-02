@@ -496,6 +496,17 @@
       "sourceUrl": "https://www.campeonatochileno.cl/match/%C3%B1ublense-cobresal-2026-11-29/",
       "holderId": "nublense",
       "challengerId": "cobresal",
+      "scoreHolder": 2,
+      "scoreChallenger": 0,
+      "newHolderId": "nublense"
+    },
+    {
+      "type": "match",
+      "date": "2026-12-05",
+      "competition": "Liga de Primera · Fecha 30",
+      "sourceUrl": "https://www.campeonatochileno.cl/match/huachipato-%C3%B1ublense-2026-12-05/",
+      "holderId": "nublense",
+      "challengerId": "huachipato",
       "status": "pending"
     }
   ]
