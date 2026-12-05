@@ -210,7 +210,7 @@ const heroTickerItems = [
           year={falopaYear}
           sinceDate={formatSinceDate(falopaReign?.since)}
           nextDuel={formatUpcomingDuel(falopaNextMatch)}
-          seasonChampion={falopaYear === 2026 && falopaHolderId === "nublense"}
+          seasonChampion={Boolean(latestFalopa?.data.championReason)}
           accentColor="gold"
           href="/falopa-cup"
         />
@@ -225,7 +225,7 @@ const heroTickerItems = [
           year={miladYear}
           sinceDate={formatSinceDate(miladReign?.since)}
           nextDuel={formatUpcomingDuel(miladNextMatch)}
-          seasonChampion={miladYear === 2026 && miladHolderId === "union-san-felipe"}
+          seasonChampion={Boolean(latestMilad?.data.championReason)}
           accentColor="burgundy"
           href="/copa-pablo-milad"
         />
