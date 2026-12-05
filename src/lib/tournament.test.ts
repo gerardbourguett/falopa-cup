@@ -73,9 +73,10 @@ describe('distinct title transfer rules', () => {
     expect(falopa.find((m) => m.date === '2026-11-29')).toMatchObject({
       holderId: 'nublense', challengerId: 'cobresal', scoreHolder: 2, scoreChallenger: 0, newHolderId: 'nublense',
     });
-    expect(falopa.filter((m) => m.status === 'pending')).toMatchObject([
-      { date: '2026-12-05', holderId: 'nublense', challengerId: 'huachipato' },
-    ]);
+    expect(falopa.find((m) => m.date === '2026-12-05')).toMatchObject({
+      holderId: 'nublense', challengerId: 'huachipato', scoreHolder: 1, scoreChallenger: 1, newHolderId: 'nublense',
+    });
+    expect(falopa.filter((m) => m.status === 'pending')).toEqual([]);
     expect(getCurrentHolder(falopa)?.holderId).toBe('nublense');
     expect(redacted.find((m) => m.date === '2026-10-18')).toMatchObject({
       scoreHolder: 2, scoreChallenger: 2, newHolderId: 'union-san-felipe',

@@ -507,7 +507,9 @@
       "sourceUrl": "https://www.campeonatochileno.cl/match/huachipato-%C3%B1ublense-2026-12-05/",
       "holderId": "nublense",
       "challengerId": "huachipato",
-      "status": "pending"
+      "scoreHolder": 1,
+      "scoreChallenger": 1,
+      "newHolderId": "nublense"
     }
   ]
 }
