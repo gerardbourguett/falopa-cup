@@ -38,7 +38,15 @@ Los eliminados de la Fase 3 de la Libertadores no cuentan, porque pasan a la fas
 
 Estos cupos se completan cuando terminen esas fases (febrero–marzo de 2027). Hasta entonces quedan pendientes.
 
-### 1.4. Total
+### 1.4. Liga con menos clubes que cupos
+
+Si un país no tiene suficientes clubes de primera división fuera de las copas, el cupo que falta va al campeón de la segunda división (el ascendido en primer lugar).
+
+### 1.5. Cabezas de serie
+
+El cabeza de serie de cada país es su club **mejor ubicado en la tabla de liga** entre los clasificados a esta copa, rebotados incluidos. Un club que llega desde la segunda división queda detrás de todos los de primera. Hasta que se conozcan los rebotados, el cabeza de serie sale de los cupos base.
+
+### 1.6. Total
 
 27 cupos base + 27 rebotados (3 de la Fase 1 y 8 de la Fase 2 de la Libertadores, 16 de la Fase 1 de la Sudamericana) = **54 clubes**. El paso de 54 a la fase de grupos se define junto con el formato.
 
@@ -56,6 +64,8 @@ Estos cupos se completan cuando terminen esas fases (febrero–marzo de 2027). H
 
 Alianza Lima, campeón 2026, clasificó a la fase de grupos de la Copa Libertadores 2027: su cupo pasa a Perú (sección 1.2).
 
+Página: `/conference-league-sudamericana/2027`. Datos: `src/content/conference-league-sudamericana/2027-qualification.json`.
+
 Estado: **Confirmado** = ningún resultado pendiente puede cambiarlo. **Provisorio** = depende de partidos que se juegan después del corte.
 
 | País | Clasificados | Reservas | Estado |
@@ -64,7 +74,7 @@ Estado: **Confirmado** = ningún resultado pendiente puede cambiarlo. **Provisor
 | Uruguay (3) | Central Español (9º, 44), Defensor Sporting (10º, 43), Cerro (11º, 42) | Juventud, Boston River | Confirmado |
 | Venezuela (3) | Caracas (9º, 32), Monagas (10º, 29), Zamora (11º, 25) | Rayo Zuliano, Trujillanos | Confirmado |
 | Brasil (1) | Vitória (14º, 44) | Mirassol | Confirmado |
-| Paraguay (3) | 2 de Mayo (8º, 53), Sportivo Luqueño (10º, 45), **tercer cupo por definir** | — | Ver nota |
+| Paraguay (3) | 2 de Mayo (8º, 53), Sportivo Luqueño (10º, 45), Deportivo Santaní (campeón de la Intermedia) | — | Confirmado |
 | Chile (3) | Deportes Concepción (9º, 39), Palestino (10º, 38), Huachipato (11º, 38) | Audax Italiano, O'Higgins | Provisorio: Copa Chile |
 | Ecuador (3) | Deportivo Cuenca (50), Mushuc Runa (49), Leones FC (47) | Emelec, Técnico Universitario | Provisorio: última fecha (13 dic) |
 | Bolivia (3) | Independiente Petrolero (9º, 35), Blooming (10º, 34), Universitario de Vinto (11º, 32) | Real Oruro, San Antonio Bulo Bulo | Provisorio: fechas 29 y 30 (hasta el 13 dic) |
@@ -73,7 +83,7 @@ Estado: **Confirmado** = ningún resultado pendiente puede cambiarlo. **Provisor
 
 ### Notas por país
 
-- **Paraguay:** la liga tiene 12 clubes y 8 juegan copas 2027. El siguiente en la tabla es Rubio Ñu (11º, 40), descendido a la Intermedia. Pendiente de decisión.
+- **Paraguay:** la liga tiene 12 clubes y 8 juegan copas 2027. El tercer cupo va al campeón de la División Intermedia 2026, Deportivo Santaní ([ABC Color](https://www.abc.com.py/deportes/futbol/ascenso/2026/10/25/deportivo-santani-campeon-de-la-division-intermedia/)).
 - **Chile:** si O'Higgins gana la Copa Chile, Ñublense (8º) no entra a la Sudamericana y pasa a ser el primer clasificado; Huachipato queda como reserva.
 - **Ecuador:** Técnico Universitario u Orense todavía pueden superar a Leones FC.
 - **Bolivia:** van a copas los 8 primeros; del 7º al 11º todavía puede cambiar el orden. No hay comunicado oficial de la FBF sobre la reasignación del cupo de Copa Bolivia.
