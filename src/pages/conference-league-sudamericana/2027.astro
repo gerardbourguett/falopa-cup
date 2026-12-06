@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../components/Layout.astro';
+import { SITE_TITLE } from '../../consts';
+import { summarizeQualification } from '../../lib/tournaments/conference-league-sudamericana/qualification';
+
+const entries = await getCollection('conference-league-sudamericana');
+const qualificationEntry = entries.find((entry) => entry.data.kind === 'qualification' && entry.data.edition === 2027);
+if (!qualificationEntry || qualificationEntry.data.kind !== 'qualification') {
+  throw new Error('Falta la nómina de la Conference League Sudamericana 2027.');
+}
+const doc = qualificationEntry.data;
+const summary = summarizeQualification(doc);
+
+const countryNames: Record<string, string> = {
+  AR: 'Argentina', BO: 'Bolivia', BR: 'Brasil', CL: 'Chile', CO: 'Colombia',
+  EC: 'Ecuador', PY: 'Paraguay', PE: 'Perú', UY: 'Uruguay', VE: 'Venezuela',
+};
+const flagClass = (country: string) => `fi fi-${country.toLowerCase()}`;
+const cutoffLabel = new Date(`${doc.cutoffDate}T00:00:00Z`).toLocaleDateString('es-CL', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+const countries = [...summary.countries].sort((a, b) =>
+  a.status === b.status ? countryNames[a.country].localeCompare(countryNames[b.country]) : a.status === 'confirmed' ? -1 : 1);
+---
+
+<Layout
+  title={`Conference League Sudamericana 2027 — ${SITE_TITLE}`}
+  description="Clasificados a la Conference League Sudamericana 2027"
+  currentPath="/conference-league-sudamericana"
+  image="/og/conference-league-sudamericana.svg"
+>
+  <div class="edition-page">
+    <section class="page-hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Conference League Sudamericana</p>
+        <h1>Edición <span class="hero-year">2027</span></h1>
+        <p class="hero-sub">Clasificados al {cutoffLabel}.</p>
+        <dl class="hero-stats">
+          <div><dt>Clubes</dt><dd>{summary.totalSlots}</dd></div>
+          <div><dt>Confirmados</dt><dd>{summary.confirmed}</dd></div>
+          <div><dt>Provisorios</dt><dd>{summary.provisional}</dd></div>
+          <div><dt>Rebotados pendientes</dt><dd>{doc.rebotados.expected}</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <nav class="container page-nav-strip" aria-label="Ediciones">
+      <a href="/conference-league-sudamericana" class="page-nav-tab">2026</a>
+      <a href="/conference-league-sudamericana/2027" class="page-nav-tab active" aria-current="page">2027</a>
+    </nav>
+
+    <main class="container page-main">
+      <section aria-labelledby="cupos-base">
+        <header class="section-head">
+          <h2 id="cupos-base">Cupos base</h2>
+          <p>
+            {summary.baseSlots} cupos por tabla anual 2026. <span class="seed-key">★</span> cabeza de serie: el mejor ubicado en su liga. <span class="seed-key">*</span> provisorio.
+          </p>
+        </header>
+
+        <div class="country-grid">
+          {countries.map((country) => (
+            <article class="country-card">
+              <header class="country-head">
+                <span class={flagClass(country.country)} aria-hidden="true"></span>
+                <h3>{countryNames[country.country]}</h3>
+                <span class:list={['status', `status-${country.status}`]}>
+                  {country.status === 'confirmed' ? 'Confirmado' : 'Provisorio'}
+                </span>
+              </header>
+              <ol class="club-list">
+                {country.clubs.map((club) => (
+                  <li class:list={['club-row', { 'is-provisional': club.status === 'provisional' }]}>
+                    <span class="club-seed" aria-label={club.isSeed ? 'Cabeza de serie' : undefined}>{club.isSeed ? '★' : ''}</span>
+                    <span class="club-name">{club.name}</span>
+                    <span class="club-meta">
+                      {club.leaguePosition ? `${club.leaguePosition}º · ${club.points} pts` : club.routeLabel}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+              {country.note && <p class="country-note">{country.note}</p>}
+              {country.reserves.length > 0 && (
+                <p class="country-reserves">Reservas: {country.reserves.join(', ')}</p>
+              )}
+              <p class="country-sources">
+                {country.sources.map((source, index) => (
+                  <>{index > 0 && ' · '}<a href={source.url} target="_blank" rel="noopener">{source.label}</a></>
+                ))}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section class="pending-section" aria-labelledby="rebotados">
+        <header class="section-head">
+          <h2 id="rebotados">Rebotados</h2>
+          <p>{doc.rebotados.note}</p>
+        </header>
+        <ul class="pending-list">
+          {doc.rebotados.breakdown.map((row) => (
+            <li><span class="pending-count">{row.count}</span>{row.label}</li>
+          ))}
+        </ul>
+        {doc.titleHolder && (
+          <p class="holder-note">
+            <span class={flagClass(doc.titleHolder.country)} aria-hidden="true"></span>
+            <span><strong>{doc.titleHolder.name}</strong>, campeón vigente. {doc.titleHolder.note}</span>
+          </p>
+        )}
+      </section>
+    </main>
+  </div>
+</Layout>
+
+<style>
+  .edition-page { background: var(--color-ink); color: var(--color-white); }
+  .page-hero { border-bottom-color: var(--color-green); }
+  .eyebrow { background: var(--color-green); }
+  .hero-year { color: var(--color-lime); }
+  .hero-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 760px; margin: var(--space-xl) 0 0; border: var(--rule-soft); border-top: 4px solid var(--color-green); }
+  .hero-stats div { padding: var(--space-md); border-right: var(--rule-soft); }
+  .hero-stats div:last-child { border-right: 0; }
+  .hero-stats dt { color: var(--color-silver); font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; }
+  .hero-stats dd { margin: 0; font-family: var(--font-display); font-size: 2.4rem; font-weight: 700; line-height: 1.1; }
+
+  .page-nav-strip { display: flex; border: var(--rule-soft); border-top: 0; background: var(--color-ink-raised); }
+  .page-nav-tab { padding: var(--space-sm) var(--space-lg); border-bottom: 3px solid transparent; color: var(--color-silver); font-family: var(--font-display); letter-spacing: .08em; text-transform: uppercase; }
+  .page-nav-tab:hover { color: var(--color-white); }
+  .page-nav-tab.active { border-bottom-color: var(--color-green); color: var(--color-green); }
+
+  .page-main { padding-block: var(--space-2xl) var(--space-3xl); }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-sm); margin-bottom: var(--space-lg); padding-bottom: var(--space-sm); border-bottom: var(--rule-soft); }
+  .section-head p { margin: 0; color: var(--color-silver); }
+  .seed-key, .club-seed { color: var(--color-lime); }
+
+  .country-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: var(--space-md); }
+  .country-card { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-md); border: var(--rule-soft); background: var(--color-ink-raised); }
+  .country-head { display: flex; align-items: center; gap: var(--space-xs); }
+  .country-head h3 { flex: 1; font-size: 1.3rem; }
+  .status { padding: .15rem .45rem; font-family: var(--font-display); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; }
+  .status-confirmed { background: var(--color-green); color: var(--color-ink); }
+  .status-provisional { border: 1px solid var(--color-lime); color: var(--color-lime); }
+
+  .club-list { margin: 0; padding: 0; list-style: none; }
+  .club-row { display: grid; grid-template-columns: 1.1rem 1fr auto; align-items: baseline; gap: var(--space-xs); padding: .45rem 0; border-top: var(--rule-soft); }
+  .club-name { font-weight: 700; }
+  .club-row.is-provisional .club-name::after { content: " *"; color: var(--color-lime); }
+  .club-meta { color: var(--color-silver); font-size: .85rem; font-variant-numeric: tabular-nums; }
+  .country-note, .country-reserves, .country-sources { margin: 0; color: var(--color-silver); font-size: .85rem; line-height: 1.45; }
+  .country-sources a { text-decoration: underline; text-underline-offset: 2px; }
+  .country-sources a:hover { color: var(--color-white); }
+
+  .pending-section { margin-top: var(--space-3xl); }
+  .pending-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-md); margin: 0; padding: 0; list-style: none; }
+  .pending-list li { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md); border: 1px dashed var(--color-white-rule); color: var(--color-silver); }
+  .pending-count { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--color-white); }
+  .holder-note { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-xs); margin: var(--space-lg) 0 0; color: var(--color-silver); }
+  .holder-note strong { color: var(--color-white); }
+
+  @media (max-width: 640px) {
+    .hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .hero-stats div:nth-child(2) { border-right: 0; }
+    .hero-stats div:nth-child(-n+2) { border-bottom: var(--rule-soft); }
+  }
+</style>
