@@ -4,6 +4,7 @@ import Layout from "../../components/Layout.astro";
 import MatchCard from "../../components/MatchCard.astro";
 import Palmares from "../../components/Palmares.astro";
 import HolderChain from "../../components/HolderChain.astro";
+import SeasonChampion from "../../components/SeasonChampion.astro";
 import { SITE_TITLE } from "../../consts";
 import { countSeasonHolders, getPalmaresInitialHolderIds, getSeasonHolderChain, getSeasonHolderId, selectCurrentSeason } from "../../lib/tournament";
 
@@ -49,6 +50,7 @@ type Season = {
   year: number;
   initialHolderId?: string;
   initialHolderDate?: Date;
+  championReason?: string;
   branches: Branch[] | null;
   sharedMatches: any[];
   allUniqueMatches: any[];
@@ -62,6 +64,7 @@ const seasons: Season[] = [...entriesByYear.entries()]
         year,
         initialHolderId: entries[0].data.initialHolderId,
         initialHolderDate: entries[0].data.initialHolderDate,
+        championReason: entries[0].data.championReason,
         branches: null,
         sharedMatches: matches,
         allUniqueMatches: matches,
@@ -286,9 +289,7 @@ const currentHolderClub = currentHolder ? clubById.get(currentHolder) : undefine
                 const branchMatches = getBranchMatches(season, bIdx);
                 const baseIdx = season.sharedMatches.length;
                 const championId = getChampionId(branchMatches);
-                const champion = championId
-                  ? clubById.get(championId)
-                  : undefined;
+                const champion = championId ? clubById.get(championId) : undefined;
                 return (
                   <div class="branch-section">
                     <div class="branch-header">
@@ -310,31 +311,13 @@ const currentHolderClub = currentHolder ? clubById.get(currentHolder) : undefine
                       ))}
                     </div>
 
-                    {champion && (
-                      <div class="branch-champion">
-                        <span class="champion-trophy">&#9733;</span>
-                        <div class="champion-info">
-                          <span class="champion-label">Campeón de la rama</span>
-                          <div class="champion-club">
-                            {champion.logo && (
-                              <img
-                                src={champion.logo}
-                                alt={champion.name}
-                                class="champion-logo"
-                                width="32"
-                                height="32"
-                              />
-                            )}
-                            <span class="champion-name">{champion.name}</span>
-                          </div>
-                          {branch.championReason && (
-                            <span class="champion-reason">
-                              {branch.championReason}
-                            </span>
-                          )}
-                        </div>
-                      </div>
-                    )}
+                    <SeasonChampion
+                      club={champion}
+                      clubId={championId}
+                      label="Campeón de la rama"
+                      reason={branch.championReason}
+                      accentColor="gold"
+                    />
 
                     {branch.whatIf && branch.whatIf.length > 0 && (
                       <details class="whatif-section">
@@ -367,11 +350,25 @@ const currentHolderClub = currentHolder ? clubById.get(currentHolder) : undefine
               })}
             </>
           ) : (
-            <div class="matches-list">
-              {season.sharedMatches.map((match: any, index: number) => (
-                <MatchCard match={match} clubs={clubById} index={index} />
-              ))}
-            </div>
+            <>
+              <div class="matches-list">
+                {season.sharedMatches.map((match: any, index: number) => (
+                  <MatchCard match={match} clubs={clubById} index={index} />
+                ))}
+              </div>
+              {season.championReason && (() => {
+                const championId = getChampionId(season.sharedMatches);
+                return (
+                  <SeasonChampion
+                    club={championId ? clubById.get(championId) : undefined}
+                    clubId={championId}
+                    label={`Campeón ${season.year}`}
+                    reason={season.championReason}
+                    accentColor="gold"
+                  />
+                );
+              })()}
+            </>
           )}
         </section>
       ))
@@ -878,86 +875,6 @@ const currentHolderClub = currentHolder ? clubById.get(currentHolder) : undefine
     letter-spacing: 0.08em;
     color: var(--color-text-muted);
     margin-left: auto;
-  }
-
-  /* === CHAMPION BANNER === */
-  .branch-champion {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    margin-top: 1.25rem;
-    padding: 1rem 1.25rem;
-    background: linear-gradient(
-      135deg,
-      rgba(212, 168, 83, 0.1) 0%,
-      rgba(212, 168, 83, 0.03) 100%
-    );
-    border: 1px solid var(--color-liga-primera);
-    border-radius: var(--radius-sm);
-  }
-
-  .branch-champion:last-of-type {
-    background: linear-gradient(
-      135deg,
-      rgba(190, 18, 60, 0.1) 0%,
-      rgba(190, 18, 60, 0.03) 100%
-    );
-    border-color: var(--color-liga-ascenso);
-  }
-
-  .champion-trophy {
-    font-size: 1.6rem;
-    color: var(--color-liga-primera-dim);
-    flex-shrink: 0;
-  }
-
-  .branch-champion:last-of-type .champion-trophy {
-    color: var(--color-liga-ascenso-dim);
-  }
-
-  .champion-info {
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-  }
-
-  .champion-label {
-    font-family: var(--font-display);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--color-liga-primera-dim);
-  }
-
-  .branch-champion:last-of-type .champion-label {
-    color: var(--color-liga-ascenso-dim);
-  }
-
-  .champion-club {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .champion-logo {
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-tertiary);
-    padding: 2px;
-  }
-
-  .champion-name {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--color-text-primary);
-  }
-
-  .champion-reason {
-    font-family: var(--font-body);
-    font-size: 0.75rem;
-    color: var(--color-text-muted);
-    font-style: italic;
   }
 
   /* === WHAT-IF SECTION === */

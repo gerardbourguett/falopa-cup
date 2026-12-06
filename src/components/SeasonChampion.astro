@@ -1,0 +1,97 @@
+---
+interface Props {
+  club?: { name: string; logo?: string };
+  clubId?: string;
+  label: string;
+  reason?: string;
+  accentColor?: "gold" | "burgundy";
+}
+
+const { club, clubId, label, reason, accentColor = "gold" } = Astro.props;
+const name = club?.name || clubId;
+---
+
+{name && (
+  <div class:list={["season-champion", accentColor]}>
+    <span class="champion-trophy" aria-hidden="true">&#9733;</span>
+    <div class="champion-info">
+      <span class="champion-label">{label}</span>
+      <div class="champion-club">
+        {club?.logo && (
+          <img src={club.logo} alt={name} class="champion-logo" width="32" height="32" />
+        )}
+        <span class="champion-name">{name}</span>
+      </div>
+      {reason && <span class="champion-reason">{reason}</span>}
+    </div>
+  </div>
+)}
+
+<style>
+  .season-champion {
+    --accent: var(--color-liga-primera);
+    --accent-dim: var(--color-liga-primera-dim);
+    --accent-rgb: 212, 168, 83;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.1) 0%, rgba(var(--accent-rgb), 0.03) 100%);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-sm);
+  }
+
+  .season-champion.burgundy {
+    --accent: var(--color-liga-ascenso);
+    --accent-dim: var(--color-liga-ascenso-dim);
+    --accent-rgb: 190, 18, 60;
+  }
+
+  .champion-trophy {
+    font-size: 1.6rem;
+    color: var(--accent-dim);
+    flex-shrink: 0;
+  }
+
+  .champion-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+
+  .champion-label {
+    font-family: var(--font-display);
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent-dim);
+  }
+
+  .champion-club {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .champion-logo {
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-tertiary);
+    padding: 2px;
+  }
+
+  .champion-name {
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-primary);
+  }
+
+  .champion-reason {
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+</style>
