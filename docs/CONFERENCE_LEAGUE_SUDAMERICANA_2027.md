@@ -38,11 +38,17 @@ Los eliminados de la Fase 3 de la Libertadores no cuentan, porque pasan a la fas
 
 Estos cupos se completan cuando terminen esas fases (febrero–marzo de 2027). Hasta entonces quedan pendientes.
 
+### 1.4. Total
+
+27 cupos base + 27 rebotados (3 de la Fase 1 y 8 de la Fase 2 de la Libertadores, 16 de la Fase 1 de la Sudamericana) = **54 clubes**. El paso de 54 a la fase de grupos se define junto con el formato.
+
 ## 2. Regla por ventana
 
 - Ventana base: **14 días** desde el inicio de la ronda.
 - Cada club cuenta **hasta 2 partidos oficiales** dentro de la ventana, en orden cronológico.
 - La ventana de un club se cierra con **lo que ocurra primero**: jugar sus 2 partidos o cumplirse los 14 días.
+- Si al cumplirse los 14 días un club no completó sus 2 partidos, su ventana se **extiende hasta 7 días más** (21 en total), solo hasta completar los 2 partidos.
+- Si al terminar la extensión todavía le falta un partido, ese partido cuenta **0** (política `no-match`).
 - Oficiales válidos: liga local, copa nacional y CONMEBOL. Sin amistosos.
 - Puntaje fantasy y desempates: los mismos de 2026 ([reglas](CONFERENCE_LEAGUE_SUDAMERICANA_RULES.md)).
 
