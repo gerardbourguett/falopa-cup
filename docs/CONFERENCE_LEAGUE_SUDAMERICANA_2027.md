@@ -52,6 +52,53 @@ Estos cupos se completan cuando terminen esas fases (febrero–marzo de 2027). H
 - Oficiales válidos: liga local, copa nacional y CONMEBOL. Sin amistosos.
 - Puntaje fantasy y desempates: los mismos de 2026 ([reglas](CONFERENCE_LEAGUE_SUDAMERICANA_RULES.md)).
 
-## 3. Nómina
+## 3. Nómina de cupos base (corte: 6 de diciembre de 2026)
 
-Pendiente: se completa en la sección siguiente a medida que se confirman los clasificados por país.
+Alianza Lima, campeón 2026, clasificó a la fase de grupos de la Copa Libertadores 2027: su cupo pasa a Perú (sección 1.2).
+
+Estado: **Confirmado** = ningún resultado pendiente puede cambiarlo. **Provisorio** = depende de partidos que se juegan después del corte.
+
+| País | Clasificados | Reservas | Estado |
+|------|--------------|----------|--------|
+| Perú (4) | Alianza Atlético (9º, 50), Los Chankas (10º, 48), Sport Boys (11º, 43), Juan Pablo II College (12º, 42) | Comerciantes Unidos, Atlético Grau | Confirmado |
+| Uruguay (3) | Central Español (9º, 44), Defensor Sporting (10º, 43), Cerro (11º, 42) | Juventud, Boston River | Confirmado |
+| Venezuela (3) | Caracas (9º, 32), Monagas (10º, 29), Zamora (11º, 25) | Rayo Zuliano, Trujillanos | Confirmado |
+| Brasil (1) | Vitória (14º, 44) | Mirassol | Confirmado |
+| Paraguay (3) | 2 de Mayo (8º, 53), Sportivo Luqueño (10º, 45), **tercer cupo por definir** | — | Ver nota |
+| Chile (3) | Deportes Concepción (9º, 39), Palestino (10º, 38), Huachipato (11º, 38) | Audax Italiano, O'Higgins | Provisorio: Copa Chile |
+| Ecuador (3) | Deportivo Cuenca (50), Mushuc Runa (49), Leones FC (47) | Emelec, Técnico Universitario | Provisorio: última fecha (13 dic) |
+| Bolivia (3) | Independiente Petrolero (9º, 35), Blooming (10º, 34), Universitario de Vinto (11º, 32) | Real Oruro, San Antonio Bulo Bulo | Provisorio: fechas 29 y 30 (hasta el 13 dic) |
+| Colombia (3) | Deportes Tolima (64), Millonarios o Medellín (64), Águilas Doradas (51) | Internacional de Bogotá, Deportivo Pasto | Provisorio: final 2026-II y Copa BetPlay |
+| Argentina (1) | Barracas Central (12º, 47) | Independiente, Defensa y Justicia | Provisorio: final del Clausura (12 dic) |
+
+### Notas por país
+
+- **Paraguay:** la liga tiene 12 clubes y 8 juegan copas 2027. El siguiente en la tabla es Rubio Ñu (11º, 40), descendido a la Intermedia. Pendiente de decisión.
+- **Chile:** si O'Higgins gana la Copa Chile, Ñublense (8º) no entra a la Sudamericana y pasa a ser el primer clasificado; Huachipato queda como reserva.
+- **Ecuador:** Técnico Universitario u Orense todavía pueden superar a Leones FC.
+- **Bolivia:** van a copas los 8 primeros; del 7º al 11º todavía puede cambiar el orden. No hay comunicado oficial de la FBF sobre la reasignación del cupo de Copa Bolivia.
+- **Colombia:** van a copas Junior, Nacional, América, Santa Fe, Bucaramanga, Once Caldas y dos de Deportivo Cali, Millonarios, Tolima y Medellín (todos con 64–65 puntos).
+- **Argentina:** si el Clausura lo gana Boca, Rosario Central o River, Barracas Central entra a la Sudamericana y el cupo pasa a Independiente. Si lo gana Independiente, queda Barracas Central.
+
+### Fuentes principales
+
+- Perú: [Infobae](https://www.infobae.com/peru/deportes/2026/11/22/equipos-clasificados-a-la-copa-libertadores-y-sudamericana-2027-asi-quedaron-distribuidos-los-cupos-de-la-liga-1/), [Andina](https://andina.pe/agencia/noticia-liga-1-2026-equipos-clasificaron-a-copa-libertadores-y-copa-sudamericana-1100320.aspx), [Wikipedia](https://es.wikipedia.org/wiki/Liga1_2026_(Per%C3%BA))
+- Uruguay: [RSSSF](https://rsssf.org/tablesu/uru2026.html), [El Observador](https://www.elobservador.com.uy/futbol/asi-quedaron-las-tablas-posiciones-del-clausura-y-la-anual-la-victoria-penarol-el-triunfo-que-le-valio-us-3000000-y-abrio-una-puerta-nacional-n6064508)
+- Venezuela: [Liga FUTVE, tabla acumulada](https://ligafutve.org/table/tabla-acumulada-liga-futve-temporada-2026/)
+- Brasil: [Wikipedia](https://en.wikipedia.org/wiki/2026_Campeonato_Brasileiro_S%C3%A9rie_A), [Diário do Pará](https://diariodopara.com.br/bola/brasileirao-2026-termina-veja-quem-vai-a-libertadores-a-sul-americana-e-quem-caiu/)
+- Paraguay: [Wikipedia](https://en.wikipedia.org/wiki/2026_Copa_de_Primera), [Infobae](https://www.infobae.com/espana/agencias/2026/12/06/paraguay-cierra-el-torneo-clausura-con-olimpia-en-la-cima-y-cerro-porteno-sumido-en-crisis/)
+- Chile: [Emol, tabla](https://www.emol.com/especiales/2026/deportes/liga-de-primera/tabla-posiciones.asp), [BioBioChile](https://www.biobiochile.cl/noticias/deportes/futbol/futbol-nacional/2026/12/05/everton-la-serena-y-limache-hacen-historia-y-aseguran-su-presencia-en-la-copa-sudamericana-2027.shtml)
+- Ecuador: [Wikipedia](https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A), [Primicias](https://www.primicias.ec/deportes/ligapro/cupos-copa-libertadores-sudamericana-equipos-clubes-plazas-hexagonal-cuadrangular-134938/)
+- Bolivia: [Wikipedia](https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Bolivia_2026), [Diez](https://diez.bo/futbol/the-strongest-empata-y-sera-bolivia-3-en-la-copa-libertadores-de-2027_1796258077)
+- Colombia: [Wikipedia](https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season), [Win Sports](https://www.winsports.co/futbol-colombiano/noticias/bucaramanga-dio-el-golpe-asi-quedo-la-reclasificacion-en-la-liga-betplay-483776)
+- Argentina: [Wikipedia](https://en.wikipedia.org/wiki/2026_AFA_Liga_Profesional_de_F%C3%BAtbol), [Libertadores 2027, participantes](https://es.wikipedia.org/wiki/Anexo:Equipos_participantes_en_la_Copa_Libertadores_2027)
+
+## 4. Pendientes
+
+| Fecha | Qué se define |
+|-------|---------------|
+| 10 dic | Vuelta de semifinales de Copa Chile; final de Copa Ecuador |
+| 12 dic | Final del Clausura argentino |
+| 13 dic | Última fecha de LigaPro (Ecuador) y de la División Profesional (Bolivia) |
+| Diciembre | Final de la Copa Chile; final de la Liga BetPlay 2026-II y de la Copa BetPlay (Colombia) |
+| Feb–mar 2027 | Fases previas de Libertadores y Sudamericana: 27 rebotados |
