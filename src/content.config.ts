@@ -375,6 +375,43 @@ const conferenceWindowCutSchema = z.object({
     })),
 });
 
+const conferenceQualificationStatus = z.enum(['confirmed', 'provisional']);
+
+const conferenceQualificationSchema = z.object({
+    kind: z.literal('qualification'),
+    edition: z.number().int().positive(),
+    cutoffDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    titleHolder: z.object({
+        clubId: z.string(),
+        name: z.string(),
+        country: z.string().length(2),
+        slotReleased: z.boolean(),
+        note: z.string().optional(),
+    }).optional(),
+    rebotados: z.object({
+        expected: z.number().int().nonnegative(),
+        breakdown: z.array(z.object({ label: z.string(), count: z.number().int().nonnegative() })),
+        note: z.string().optional(),
+    }),
+    countries: z.array(z.object({
+        country: z.string().length(2),
+        slots: z.number().int().positive(),
+        status: conferenceQualificationStatus,
+        note: z.string().optional(),
+        clubs: z.array(z.object({
+            clubId: z.string(),
+            name: z.string(),
+            leaguePosition: z.number().int().positive().optional(),
+            points: z.number().optional(),
+            status: conferenceQualificationStatus,
+            route: z.enum(['league-table', 'second-division-champion']).default('league-table'),
+            routeLabel: z.string().optional(),
+        })),
+        reserves: z.array(z.string()),
+        sources: z.array(z.object({ label: z.string(), url: z.string().url() })),
+    })),
+});
+
 const conferenceLeagueSudamericana = defineCollection({
     loader: glob({ base: './src/content/conference-league-sudamericana', pattern: '**/*.json' }),
     schema: z.discriminatedUnion('kind', [
@@ -387,6 +424,7 @@ const conferenceLeagueSudamericana = defineCollection({
         conferenceSfWindowSchema,
         conferenceFWindowSchema,
         conferenceWindowCutSchema,
+        conferenceQualificationSchema,
     ]).superRefine((window, ctx) => {
         if (window.kind === 'sf-window' || window.kind === 'f-window') {
             window.clubs.forEach((club, clubIndex) => club.fixtures.forEach((fixture, fixtureIndex) =>
