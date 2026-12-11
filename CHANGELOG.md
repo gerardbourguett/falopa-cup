@@ -1,5 +1,22 @@
 # Changelog
 
+## 2026-12-11
+
+### Removed
+- Blog de la plantilla de Astro (posts de ejemplo, RSS, layout `BlogPost`, imágenes placeholder) y su enlace en la navegación.
+- Componentes sin uso: `Header.astro`, `HeaderLink.astro`, `FormattedDate.astro` y `src/lib/utils.ts`.
+- Dependencias sin uso: `@astrojs/mdx`, `@astrojs/rss` y `tailwind-merge`.
+- 31 logos SVG que ningún club referenciaba (se usan las versiones PNG).
+- `.claude/settings.local.json` del repositorio (ahora en `.gitignore`).
+
+### Changed
+- La página «Acerca» usa el layout del sitio y menciona la Conference League Sudamericana.
+- La imagen para compartir por defecto es `/og/home.svg` y el favicon apunta a `favicon.svg`.
+- `validate:content` verifica que cada logo declarado exista en `public/`.
+- Santiago Morning queda sin logo hasta tener su escudo (antes apuntaba a un archivo inexistente).
+- `script:next` muestra la fecha del reinado en UTC (antes podía mostrar el día anterior).
+- README, CLAUDE.md, AGENTS.md y PROTOCOL.md actualizados.
+
 ## 2026-05-24
 
 ### Changed

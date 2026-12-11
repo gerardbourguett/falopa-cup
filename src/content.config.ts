@@ -4,18 +4,6 @@ import { QUARTERFINAL_WINDOW, quarterfinalFixtureIssues, quarterfinalLocalDate, 
 import { SEMIFINAL_WINDOW_START, semifinalPlanIssues, semifinalResultIssues } from './lib/tournaments/conference-league-sudamericana/semifinals';
 import { FINAL_WINDOW_START } from './lib/tournaments/conference-league-sudamericana/finals';
 
-const blog = defineCollection({
-	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
-	schema: ({ image }) =>
-		z.object({
-			title: z.string(),
-			description: z.string(),
-			pubDate: z.coerce.date(),
-			updatedDate: z.coerce.date().optional(),
-			heroImage: image().optional(),
-		}),
-});
-
 const matchSchema = z.object({
     type: z.enum(['seeding', 'match']),
     status: z.enum(['played', 'pending']).optional(),
@@ -445,7 +433,6 @@ const conferenceLeagueSudamericana = defineCollection({
 });
 
 export const collections = {
-    blog,
     'falopa-cup': falopaCup,
     'copa-pablo-milad': copaPabloMilad,
     clubs,

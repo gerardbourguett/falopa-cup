@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { readdir, readFile } from 'node:fs/promises';
+import { access, readdir, readFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { validateSemifinalIntegrity, type SemifinalWindowDocument } from '../src/lib/tournaments/conference-league-sudamericana/semifinals';
@@ -27,17 +27,26 @@ async function readJson(fullPath: string): Promise<JsonObject> {
   return JSON.parse(raw) as JsonObject;
 }
 
-async function loadClubIds(): Promise<Set<string>> {
+async function loadClubs(): Promise<{ ids: Set<string>; issues: string[] }> {
   const clubsDir = join(PROJECT_ROOT, 'src', 'content', 'clubs');
   const clubFiles = (await readdir(clubsDir)).filter((file) => file.endsWith('.json'));
   const ids = new Set<string>();
+  const issues: string[] = [];
 
   for (const file of clubFiles) {
     const json = await readJson(join(clubsDir, file));
     if (typeof json.id === 'string') ids.add(json.id);
+    if (typeof json.logo === 'string') {
+      const logoPath = join(PROJECT_ROOT, 'public', json.logo.replace(/^\//, ''));
+      try {
+        await access(logoPath);
+      } catch {
+        issues.push(`clubs/${file}: logo=${json.logo} no existe en public/`);
+      }
+    }
   }
 
-  return ids;
+  return { ids, issues };
 }
 
 async function loadTournamentFiles(tournament: 'falopa-cup' | 'copa-pablo-milad'): Promise<TournamentFileInput[]> {
@@ -92,14 +101,14 @@ async function loadConferenceDocuments() {
 }
 
 async function main() {
-  const clubIds = await loadClubIds();
+  const { ids: clubIds, issues: clubIssues } = await loadClubs();
 
   const tournamentFiles = [
     ...(await loadTournamentFiles('falopa-cup')),
     ...(await loadTournamentFiles('copa-pablo-milad')),
   ];
 
-  const issues = validateTournamentIntegrity(tournamentFiles, clubIds);
+  const issues = [...clubIssues, ...validateTournamentIntegrity(tournamentFiles, clubIds)];
 
   const conference = await loadConferenceDocuments();
   if (conference.qfWindowDoc) {
