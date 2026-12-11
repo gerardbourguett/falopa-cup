@@ -23,6 +23,7 @@ export interface QuarterfinalWindowDocument {
 }
 
 export interface KnockoutDocument {
+  status?: string;
   rounds: Array<{
     id: string;
     status: string;

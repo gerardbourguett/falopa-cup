@@ -3,13 +3,11 @@ import { getCollection } from 'astro:content';
 import Layout from '../../components/Layout.astro';
 import { SITE_TITLE } from '../../consts';
 import { summarizeQualification } from '../../lib/tournaments/conference-league-sudamericana/qualification';
+import { getConferenceDoc } from '../../lib/tournaments/conference-league-sudamericana/content';
 
 const entries = await getCollection('conference-league-sudamericana');
-const qualificationEntry = entries.find((entry) => entry.data.kind === 'qualification' && entry.data.edition === 2027);
-if (!qualificationEntry || qualificationEntry.data.kind !== 'qualification') {
-  throw new Error('Falta la nómina de la Conference League Sudamericana 2027.');
-}
-const doc = qualificationEntry.data;
+const doc = getConferenceDoc(entries, 'qualification', 2027);
+if (!doc) throw new Error('Falta la nómina de la Conference League Sudamericana 2027.');
 const summary = summarizeQualification(doc);
 
 const countryNames: Record<string, string> = {

@@ -1,7 +1,7 @@
 {
   "kind": "knockout",
   "edition": 2026,
-  "status": "in-progress",
+  "status": "completed",
   "formatNote": "Los ocho segundos de grupo se ordenan de mejor a peor puntaje fantasy y disputan un playoff contra los ocho eliminados de la Copa Sudamericana. Los ocho primeros de grupo, también ordenados por puntaje, avanzan directamente a octavos.",
   "rounds": [
     {

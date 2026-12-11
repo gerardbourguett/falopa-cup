@@ -3,6 +3,7 @@ import { glob } from 'astro/loaders';
 import { QUARTERFINAL_WINDOW, quarterfinalFixtureIssues, quarterfinalLocalDate, quarterfinalParticipantIssue, quarterfinalReportsHaveDistinctSources, selectQuarterfinalFixtures } from './lib/tournaments/conference-league-sudamericana';
 import { SEMIFINAL_WINDOW_START, semifinalPlanIssues, semifinalResultIssues } from './lib/tournaments/conference-league-sudamericana/semifinals';
 import { FINAL_WINDOW_START } from './lib/tournaments/conference-league-sudamericana/finals';
+import { qualificationIssues } from './lib/tournaments/conference-league-sudamericana/qualification';
 
 const matchSchema = z.object({
     type: z.enum(['seeding', 'match']),
@@ -57,6 +58,7 @@ const conferenceClubSeedSchema = z.object({
     clubId: z.string(),
     name: z.string(),
     country: z.string(),
+    logo: z.string().optional(),
     entryType: z.enum(['base', 'libertadores-f1', 'libertadores-f2', 'sudamericana-f1']),
     conmebolRank: z.number().int().positive(),
     conmebolCoefficient: z.number().nonnegative().nullable().optional(),
@@ -227,6 +229,11 @@ const conferenceKnockoutSchema = z.object({
     })),
 });
 
+// Las ventanas de cuartos, semifinal y final (qf/sf/f-window) codifican las políticas
+// aprobadas para la edición 2026, por eso fijan edition=2026 y sus fechas. La 2027 usa
+// otra regla de ventana (14 días o 2 partidos, con extensión de 7 días; ver
+// docs/CONFERENCE_LEAGUE_SUDAMERICANA_2027.md) y tendrá sus propios documentos cuando
+// se defina el formato de la fase principal.
 // Played results require evidence; scheduled fixtures cannot carry scores or cards.
 const conferenceQfWindowSchema = z.object({
     kind: z.literal('qf-window'),
@@ -414,6 +421,9 @@ const conferenceLeagueSudamericana = defineCollection({
         conferenceWindowCutSchema,
         conferenceQualificationSchema,
     ]).superRefine((window, ctx) => {
+        if (window.kind === 'qualification') {
+            qualificationIssues(window).forEach((message) => ctx.addIssue({ code: 'custom', message }));
+        }
         if (window.kind === 'sf-window' || window.kind === 'f-window') {
             window.clubs.forEach((club, clubIndex) => club.fixtures.forEach((fixture, fixtureIndex) =>
                 semifinalResultIssues(fixture, window.verifiedAt).forEach((message) =>

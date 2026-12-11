@@ -17,6 +17,8 @@ import {
   type ConferenceWindowCutDocument,
   type TournamentFileInput,
 } from '../src/lib/validation/content-integrity';
+import { conferenceDocumentLayoutIssues } from '../src/lib/tournaments/conference-league-sudamericana/content';
+import { qualificationIssues, type QualificationDocument } from '../src/lib/tournaments/conference-league-sudamericana/qualification';
 
 const PROJECT_ROOT = resolve(fileURLToPath(import.meta.url), '../..');
 
@@ -25,6 +27,15 @@ type JsonObject = Record<string, unknown>;
 async function readJson(fullPath: string): Promise<JsonObject> {
   const raw = await readFile(fullPath, 'utf-8');
   return JSON.parse(raw) as JsonObject;
+}
+
+async function publicFileExists(publicPath: string): Promise<boolean> {
+  try {
+    await access(join(PROJECT_ROOT, 'public', publicPath.replace(/^\//, '')));
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 async function loadClubs(): Promise<{ ids: Set<string>; issues: string[] }> {
@@ -36,13 +47,8 @@ async function loadClubs(): Promise<{ ids: Set<string>; issues: string[] }> {
   for (const file of clubFiles) {
     const json = await readJson(join(clubsDir, file));
     if (typeof json.id === 'string') ids.add(json.id);
-    if (typeof json.logo === 'string') {
-      const logoPath = join(PROJECT_ROOT, 'public', json.logo.replace(/^\//, ''));
-      try {
-        await access(logoPath);
-      } catch {
-        issues.push(`clubs/${file}: logo=${json.logo} no existe en public/`);
-      }
+    if (typeof json.logo === 'string' && !(await publicFileExists(json.logo))) {
+      issues.push(`clubs/${file}: logo=${json.logo} no existe en public/`);
     }
   }
 
@@ -70,34 +76,108 @@ async function loadTournamentFiles(tournament: 'falopa-cup' | 'copa-pablo-milad'
   return result;
 }
 
-async function loadConferenceDocuments() {
+interface ConferenceFile {
+  file: string;
+  data: JsonObject;
+}
+
+async function loadConferenceFiles(): Promise<ConferenceFile[]> {
   const conferenceDir = join(PROJECT_ROOT, 'src', 'content', 'conference-league-sudamericana');
-  const files = (await readdir(conferenceDir)).filter((file) => file.endsWith('.json'));
+  const files = (await readdir(conferenceDir)).filter((file) => file.endsWith('.json')).sort();
+  return Promise.all(files.map(async (file) => ({ file, data: await readJson(join(conferenceDir, file)) })));
+}
 
-  let clubsDoc: ConferenceClubsDocument | null = null;
-  let stageDoc: ConferenceStageDocument | null = null;
-  let groupsDoc: ConferenceGroupsDocument | null = null;
-  let windowCutDoc: ConferenceWindowCutDocument | null = null;
-  let qfWindowDoc: QuarterfinalWindowDocument | null = null;
-  let sfWindowDoc: SemifinalWindowDocument | null = null;
-  let fWindowDoc: FinalWindowDocument | null = null;
-  let knockoutDoc: KnockoutDocument | null = null;
-  let r16Sources: RoundOf16Evidence[] | null = null;
+function pickConferenceDocuments(files: ConferenceFile[], edition: number) {
+  const byKind = <T>(kind: string) => files.find((entry) => entry.data.kind === kind && entry.data.edition === edition)?.data as T | undefined ?? null;
+  return {
+    clubsDoc: byKind<ConferenceClubsDocument>('clubs'),
+    stageDoc: byKind<ConferenceStageDocument>('stage'),
+    groupsDoc: byKind<ConferenceGroupsDocument>('groups'),
+    windowCutDoc: byKind<ConferenceWindowCutDocument>('window-cut'),
+    qfWindowDoc: byKind<QuarterfinalWindowDocument>('qf-window'),
+    sfWindowDoc: byKind<SemifinalWindowDocument>('sf-window'),
+    fWindowDoc: byKind<FinalWindowDocument>('f-window'),
+    knockoutDoc: byKind<KnockoutDocument>('knockout'),
+    r16Sources: byKind<{ matchSources: RoundOf16Evidence[] }>('r16-window')?.matchSources ?? null,
+    qualificationDoc: byKind<QualificationDocument>('qualification'),
+  };
+}
 
-  for (const file of files) {
-    const json = await readJson(join(conferenceDir, file));
-    if (json.kind === 'clubs') clubsDoc = json as unknown as ConferenceClubsDocument;
-    if (json.kind === 'stage') stageDoc = json as unknown as ConferenceStageDocument;
-    if (json.kind === 'groups') groupsDoc = json as unknown as ConferenceGroupsDocument;
-    if (json.kind === 'window-cut') windowCutDoc = json as unknown as ConferenceWindowCutDocument;
-    if (json.kind === 'qf-window') qfWindowDoc = json as unknown as QuarterfinalWindowDocument;
-    if (json.kind === 'sf-window') sfWindowDoc = json as unknown as SemifinalWindowDocument;
-    if (json.kind === 'f-window') fWindowDoc = json as unknown as FinalWindowDocument;
-    if (json.kind === 'knockout') knockoutDoc = json as unknown as KnockoutDocument;
-    if (json.kind === 'r16-window') r16Sources = json.matchSources as RoundOf16Evidence[];
+const eventIdFromSource = (source: RoundOf16Evidence) => source.sourceUrl?.match(/#id:(\d+)/)?.[1];
+
+function validateConferenceEdition(conference: ReturnType<typeof pickConferenceDocuments>): string[] {
+  const issues: string[] = [];
+  if (conference.qualificationDoc) {
+    issues.push(...qualificationIssues(conference.qualificationDoc).map((issue) => `conference/qualification: ${issue}`));
   }
+  if (conference.qfWindowDoc) {
+    if (!conference.knockoutDoc || !conference.r16Sources) {
+      issues.push('conference/qf-window: Missing knockout or R16 sources.');
+    } else {
+      issues.push(...validateQuarterfinalIntegrity(conference.qfWindowDoc, conference.knockoutDoc, conference.r16Sources));
+    }
+  }
+  const usedEventIds = (...windows: Array<{ clubs: Array<{ fixtures: Array<{ eventId?: number }> }> }>) => new Set<number>([
+    ...(conference.r16Sources ?? []).map(eventIdFromSource).filter((id): id is string => id !== undefined).map(Number),
+    ...windows.flatMap((window) => window.clubs.flatMap((club) => club.fixtures.flatMap((fixture) => fixture.eventId ?? []))),
+  ]);
+  if (conference.sfWindowDoc) {
+    if (!conference.knockoutDoc || !conference.qfWindowDoc || !conference.r16Sources) {
+      issues.push('conference/sf-window: Missing knockout or previous phase sources.');
+    } else {
+      issues.push(...validateSemifinalIntegrity(conference.sfWindowDoc, conference.knockoutDoc, usedEventIds(conference.qfWindowDoc)));
+    }
+  }
+  if (conference.fWindowDoc) {
+    if (!conference.knockoutDoc || !conference.sfWindowDoc || !conference.qfWindowDoc || !conference.r16Sources) {
+      issues.push('conference/f-window: Missing knockout or previous phase sources.');
+    } else {
+      issues.push(...validateFinalIntegrity(conference.fWindowDoc, conference.knockoutDoc, usedEventIds(conference.qfWindowDoc, conference.sfWindowDoc)));
+    }
+  }
+  const finalRound = conference.knockoutDoc?.rounds.find((round) => round.id === 'KO-F');
+  if (!conference.fWindowDoc && finalRound && (finalRound.status !== 'planned' || finalRound.ties.some((tie) => tie.winnerClubId || tie.scoreA !== undefined || tie.scoreB !== undefined))) {
+    issues.push('conference/f-window: A started final or any champion requires the final window document.');
+  }
+  const semifinalRound = conference.knockoutDoc?.rounds.find((round) => round.id === 'KO-SF');
+  if (!conference.sfWindowDoc && semifinalRound && (semifinalRound.status !== 'planned' || semifinalRound.ties.some((tie) => tie.winnerClubId || tie.scoreA !== undefined || tie.scoreB !== undefined))) {
+    issues.push('conference/sf-window: A started semifinal round or any semifinal winner requires the semifinal window document.');
+  }
+  if (conference.knockoutDoc) {
+    const rounds = conference.knockoutDoc.rounds;
+    const expected = rounds.every((round) => round.status === 'completed') ? 'completed'
+      : rounds.every((round) => round.status === 'planned') ? 'planned' : 'in-progress';
+    if (conference.knockoutDoc.status !== expected) {
+      issues.push(`conference/knockout: status=${conference.knockoutDoc.status} no coincide con sus rondas (debería ser ${expected})`);
+    }
+  }
+  // Una edición que solo tiene nómina de clasificados todavía no empezó: no exige el resto.
+  const started = Object.entries(conference).some(([key, doc]) => key !== 'qualificationDoc' && doc !== null);
+  if (started) {
+    if (!conference.clubsDoc || !conference.stageDoc || !conference.groupsDoc) {
+      issues.push('conference: faltan documentos mínimos (clubs/stage/groups)');
+    } else {
+      issues.push(...validateConferenceIntegrity(conference.clubsDoc, conference.stageDoc, conference.groupsDoc, conference.windowCutDoc));
+    }
+  }
+  return issues;
+}
 
-  return { clubsDoc, stageDoc, groupsDoc, windowCutDoc, qfWindowDoc, sfWindowDoc, fWindowDoc, knockoutDoc, r16Sources };
+async function validateConference(publicLogoExists: (logo: string) => Promise<boolean>): Promise<string[]> {
+  const files = await loadConferenceFiles();
+  const issues = conferenceDocumentLayoutIssues(files);
+  const editions = [...new Set(files.map(({ data }) => data.edition).filter((edition): edition is number => typeof edition === 'number'))];
+  for (const edition of editions.sort()) {
+    const docs = pickConferenceDocuments(files, edition);
+    issues.push(...validateConferenceEdition(docs).map((issue) => `[${edition}] ${issue}`));
+    for (const seed of docs.clubsDoc?.seeds ?? []) {
+      const logo = (seed as { logo?: unknown }).logo;
+      if (typeof logo === 'string' && !(await publicLogoExists(logo))) {
+        issues.push(`[${edition}] conference/clubs: ${seed.clubId} logo=${logo} no existe en public/`);
+      }
+    }
+  }
+  return issues;
 }
 
 async function main() {
@@ -110,50 +190,7 @@ async function main() {
 
   const issues = [...clubIssues, ...validateTournamentIntegrity(tournamentFiles, clubIds)];
 
-  const conference = await loadConferenceDocuments();
-  if (conference.qfWindowDoc) {
-    if (!conference.knockoutDoc || !conference.r16Sources) {
-      issues.push('conference/qf-window: Missing knockout or R16 sources.');
-    } else {
-      issues.push(...validateQuarterfinalIntegrity(conference.qfWindowDoc, conference.knockoutDoc, conference.r16Sources));
-    }
-  }
-  if (conference.sfWindowDoc) {
-    if (!conference.knockoutDoc || !conference.qfWindowDoc || !conference.r16Sources) {
-      issues.push('conference/sf-window: Missing knockout or previous phase sources.');
-    } else {
-      const used = new Set([
-        ...conference.r16Sources.map((source) => Number(source.sourceUrl?.match(/#id:(\d+)/)?.[1])),
-        ...conference.qfWindowDoc.clubs.flatMap((club) => club.fixtures.map((fixture) => fixture.eventId ?? NaN)),
-      ]);
-      issues.push(...validateSemifinalIntegrity(conference.sfWindowDoc, conference.knockoutDoc, used));
-    }
-  }
-  if (conference.fWindowDoc) {
-    if (!conference.knockoutDoc || !conference.sfWindowDoc || !conference.qfWindowDoc || !conference.r16Sources) {
-      issues.push('conference/f-window: Missing knockout or previous phase sources.');
-    } else {
-      const used = new Set([
-        ...conference.r16Sources.map((source) => Number(source.sourceUrl?.match(/#id:(\d+)/)?.[1])),
-        ...conference.qfWindowDoc.clubs.flatMap((club) => club.fixtures.map((fixture) => fixture.eventId ?? NaN)),
-        ...conference.sfWindowDoc.clubs.flatMap((club) => club.fixtures.map((fixture) => fixture.eventId ?? NaN)),
-      ]);
-      issues.push(...validateFinalIntegrity(conference.fWindowDoc, conference.knockoutDoc, used));
-    }
-  }
-  const finalRound = conference.knockoutDoc?.rounds.find((round) => round.id === 'KO-F');
-  if (!conference.fWindowDoc && finalRound && (finalRound.status !== 'planned' || finalRound.ties.some((tie) => tie.winnerClubId || tie.scoreA !== undefined || tie.scoreB !== undefined))) {
-    issues.push('conference/f-window: A started final or any champion requires the final window document.');
-  }
-  const semifinalRound = conference.knockoutDoc?.rounds.find((round) => round.id === 'KO-SF');
-  if (!conference.sfWindowDoc && semifinalRound && (semifinalRound.status !== 'planned' || semifinalRound.ties.some((tie) => tie.winnerClubId || tie.scoreA !== undefined || tie.scoreB !== undefined))) {
-    issues.push('conference/sf-window: A started semifinal round or any semifinal winner requires the semifinal window document.');
-  }
-  if (!conference.clubsDoc || !conference.stageDoc || !conference.groupsDoc) {
-    issues.push('conference: faltan documentos mínimos (clubs/stage/groups) en src/content/conference-league-sudamericana');
-  } else {
-    issues.push(...validateConferenceIntegrity(conference.clubsDoc, conference.stageDoc, conference.groupsDoc, conference.windowCutDoc));
-  }
+  issues.push(...(await validateConference(publicFileExists)));
 
   if (issues.length > 0) {
     process.stderr.write('❌ Content integrity check failed:\n');
