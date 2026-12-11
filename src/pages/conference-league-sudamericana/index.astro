@@ -27,19 +27,20 @@ import {
   buildSemifinalClubTotal,
   semifinalFantasyScore,
 } from '../../lib/tournaments/conference-league-sudamericana/semifinals';
+import { getConferenceDoc } from '../../lib/tournaments/conference-league-sudamericana/content';
 
 const entries = await getCollection('conference-league-sudamericana');
+// Esta página muestra la edición 2026; la 2027 vive en ./2027.astro.
+const EDITION = 2026;
 
-const clubsDoc = entries.find((entry) => entry.data.kind === 'clubs')?.data as any;
-const stageDoc = entries.find((entry) => entry.data.kind === 'stage')?.data as any;
-const groupsDoc = entries.find((entry) => entry.data.kind === 'groups')?.data as any;
-const windowCutDoc = entries.find((entry) => entry.data.kind === 'window-cut')?.data as any;
-const knockoutDoc = entries.find((entry) => entry.data.kind === 'knockout')?.data as any;
-const r16WindowDoc = entries.find((entry) => entry.data.kind === 'r16-window')?.data as any;
-const qfEntry = entries.find((entry) => entry.data.kind === 'qf-window');
-const qfWindowDoc = qfEntry?.data.kind === 'qf-window' ? qfEntry.data : undefined;
-const sfEntry = entries.find((entry) => entry.data.kind === 'sf-window');
-const sfWindowDoc = sfEntry?.data.kind === 'sf-window' ? sfEntry.data : undefined;
+const clubsDoc = getConferenceDoc(entries, 'clubs', EDITION) as any;
+const stageDoc = getConferenceDoc(entries, 'stage', EDITION) as any;
+const groupsDoc = getConferenceDoc(entries, 'groups', EDITION) as any;
+const windowCutDoc = getConferenceDoc(entries, 'window-cut', EDITION) as any;
+const knockoutDoc = getConferenceDoc(entries, 'knockout', EDITION) as any;
+const r16WindowDoc = getConferenceDoc(entries, 'r16-window', EDITION) as any;
+const qfWindowDoc = getConferenceDoc(entries, 'qf-window', EDITION);
+const sfWindowDoc = getConferenceDoc(entries, 'sf-window', EDITION);
 const r16EventIds = new Set<number>((r16WindowDoc?.matchSources || []).map(
   (source: { sourceUrl?: string }) => Number(source.sourceUrl?.match(/#id:(\d+)/)?.[1]),
 ));

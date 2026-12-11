@@ -12,13 +12,14 @@ import {
   buildSemifinalClubTotal,
   semifinalFantasyScore,
 } from '../../lib/tournaments/conference-league-sudamericana/semifinals';
+import { getConferenceDoc } from '../../lib/tournaments/conference-league-sudamericana/content';
 
 const entries = await getCollection('conference-league-sudamericana');
-const byKind = (kind: string) => entries.find((entry) => entry.data.kind === kind)?.data as any;
-const clubsDoc = byKind('clubs');
-const knockoutDoc = byKind('knockout');
-const sfDoc = byKind('sf-window');
-const fDoc = byKind('f-window');
+const EDITION = 2026;
+const clubsDoc = getConferenceDoc(entries, 'clubs', EDITION) as any;
+const knockoutDoc = getConferenceDoc(entries, 'knockout', EDITION) as any;
+const sfDoc = getConferenceDoc(entries, 'sf-window', EDITION) as any;
+const fDoc = getConferenceDoc(entries, 'f-window', EDITION) as any;
 
 const finalRound = knockoutDoc.rounds.find((round: any) => round.id === 'KO-F');
 const tie = finalRound.ties[0];
