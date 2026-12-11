@@ -97,17 +97,18 @@
     {
       "country": "CL",
       "slots": 3,
-      "status": "provisional",
-      "note": "Si O'Higgins gana la Copa Chile (perdió 5-2 la ida de semifinales), Ñublense entra en lugar de Huachipato.",
+      "status": "confirmed",
+      "note": "Colo-Colo eliminó a O'Higgins en Copa Chile (3-0 en la vuelta, 8-2 global). Ñublense pasó a la Sudamericana y Huachipato conservó su cupo en la Conference.",
       "clubs": [
         { "clubId": "cl-deportes-concepcion", "name": "Deportes Concepción", "leaguePosition": 9, "points": 39, "status": "confirmed" },
         { "clubId": "cl-palestino", "name": "Palestino", "leaguePosition": 10, "points": 38, "status": "confirmed" },
-        { "clubId": "cl-huachipato", "name": "Huachipato", "leaguePosition": 11, "points": 38, "status": "provisional" }
+        { "clubId": "cl-huachipato", "name": "Huachipato", "leaguePosition": 11, "points": 38, "status": "confirmed" }
       ],
       "reserves": ["Audax Italiano", "O'Higgins"],
       "sources": [
         { "label": "Emol", "url": "https://www.emol.com/especiales/2026/deportes/liga-de-primera/tabla-posiciones.asp" },
-        { "label": "BioBioChile", "url": "https://www.biobiochile.cl/noticias/deportes/futbol/futbol-nacional/2026/12/05/everton-la-serena-y-limache-hacen-historia-y-aseguran-su-presencia-en-la-copa-sudamericana-2027.shtml" }
+        { "label": "BioBioChile", "url": "https://www.biobiochile.cl/noticias/deportes/futbol/futbol-nacional/2026/12/05/everton-la-serena-y-limache-hacen-historia-y-aseguran-su-presencia-en-la-copa-sudamericana-2027.shtml" },
+        { "label": "La Tercera", "url": "https://www.latercera.com/el-deportivo/noticia/por-el-doblete-colo-colo-supera-de-principio-a-fin-a-ohiggins-y-se-encontrara-con-la-u-en-la-final-de-la-copa-chile/" }
       ]
     },
     {
@@ -161,15 +162,17 @@
     {
       "country": "AR",
       "slots": 1,
-      "status": "provisional",
-      "note": "Final del Clausura el 12 de diciembre: si gana Boca, Rosario Central o River, Barracas Central va a la Sudamericana y el cupo pasa a Independiente.",
+      "status": "confirmed",
+      "note": "Barracas Central clasificó a la Sudamericana tras la eliminación de Independiente en el Clausura. El cupo de la Conference pasa a Independiente, 13.º con 47 puntos y por delante de Defensa y Justicia por fair play.",
       "clubs": [
-        { "clubId": "ar-barracas-central", "name": "Barracas Central", "leaguePosition": 12, "points": 47, "status": "provisional" }
+        { "clubId": "ar-independiente", "name": "Independiente", "leaguePosition": 13, "points": 47, "status": "confirmed" }
       ],
-      "reserves": ["Independiente", "Defensa y Justicia"],
+      "reserves": ["Defensa y Justicia"],
       "sources": [
         { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2026_AFA_Liga_Profesional_de_F%C3%BAtbol" },
-        { "label": "Participantes Libertadores 2027", "url": "https://es.wikipedia.org/wiki/Anexo:Equipos_participantes_en_la_Copa_Libertadores_2027" }
+        { "label": "Participantes Libertadores 2027", "url": "https://es.wikipedia.org/wiki/Anexo:Equipos_participantes_en_la_Copa_Libertadores_2027" },
+        { "label": "TyC Sports", "url": "https://www.tycsports.com/liga-profesional-de-futbol/por-que-barracas-central-se-clasifico-a-la-copa-sudamericana-id774367.html" },
+        { "label": "El Gráfico", "url": "https://www.elgrafico.com.ar/articulo/primera-division/103888/exclusivo-asi-es-el-insolito-desempate-que-favorecio-a-independiente-y-dejo-a-defensa-sin-la-sudamericana" }
       ]
     }
   ]
