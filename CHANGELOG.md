@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-14 · Nómina Conference 2027 completa
+
+### Changed
+- Ecuador, Bolivia y Colombia confirmados: los 27 cupos base de la Conference 2027 quedan definidos.
+- Colombia: entran Millonarios y Deportes Tolima con Águilas Doradas; Medellín y Deportivo Cali van a copas CONMEBOL.
+
 ## 2026-12-11 · Conference por edición
 
 ### Added
