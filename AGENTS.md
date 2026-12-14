@@ -8,7 +8,7 @@
 - Do not assume `pnpm test -- src/lib/tournament.test.ts` filters tests: it ran the full suite in the verified local environment.
 - Vitest discovers `src/**/*.test.ts` and `scripts/**/*.test.ts` (`vitest.config.ts`), not just tournament tests.
 - Before an authorized push, run `pnpm test` then `pnpm check`; tests must pass. Report failures without fixing unrelated components.
-- Do not reuse the historical MatchCard/Palmares `ts(1002)` exemptions in `CLAUDE.md` without reproducing them; the current check does not report those errors.
+- `pnpm check` must report 0 errors; there are no known exemptions.
 
 ## Architecture
 
@@ -21,7 +21,7 @@
 
 - Edit the appropriate season's `matches` array in `src/content/falopa-cup/` or `src/content/copa-pablo-milad/`; keep entries in ascending date order.
 - Check both `src/content.config.ts` (shape) and `src/lib/validation/content-integrity.ts` (semantic constraints). Optional schema fields are not necessarily optional for a played match.
-- Club references must exist in `src/content/clubs/`. Played matches require both scores and `newHolderId`; pending matches must omit those fields. A played match's `newHolderId` must be its holder or challenger.
+- Club references must exist in `src/content/clubs/`, and a declared `logo` must exist in `public/`. Played matches require both scores and `newHolderId`; pending matches must omit those fields. A played match's `newHolderId` must be its holder or challenger.
 - `pnpm script:next` prints a comment plus a JSON entry to stdout; it does not write files. Paste only the JSON object into `matches`.
 - **Copa REDACTED / Pablo Milad:** transfers to the challenger when the holder wins, including shootouts. The CLI uses `computeNewHolder` from `src/lib/tournament.ts`; Falopa transfers on a holder loss. Preserve these distinct rules when updating history.
 - Content validation checks completeness, club IDs, ordering, and participant membership, **not** whether scores justify `newHolderId`. The holder-chain helper trusts stored decisions; separate `computeNewHolder` tests verify both cups' transfer rules and recent results.

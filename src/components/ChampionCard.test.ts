@@ -25,4 +25,13 @@ describe('ChampionCard', () => {
     expect(html).toContain('CAMPEON ACTUAL');
     expect(html).not.toContain('CAMPEÓN 2026');
   });
+
+  it('labels an unknown initial date instead of displaying an empty date', () => {
+    const html = renderToStaticMarkup(createElement(ChampionCard, {
+      club: { name: 'Colo-Colo' }, tournament: 'Falopa Cup', year: 2027,
+      sinceDate: '', accentColor: 'gold', href: '/falopa-cup',
+    }));
+    expect(html).toContain('Fecha inicial desconocida');
+    expect(html).not.toContain('Desde ');
+  });
 });

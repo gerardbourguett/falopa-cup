@@ -32,6 +32,14 @@ src/content/conference-league-sudamericana/
 └── 2026-knockout.json
 ```
 
+### Convención por edición
+
+- Cada archivo se llama `<edition>-<kind>.json` y hay **un solo** documento por edición y `kind`. `pnpm validate:content` rechaza nombres que no calcen y documentos duplicados.
+- Las páginas buscan documentos con `getConferenceDoc(entries, kind, edition)` (`src/lib/tournaments/conference-league-sudamericana/content.ts`), nunca solo por `kind`.
+- `validate:content` valida cada edición por separado. Una edición que solo tiene `qualification` todavía no empezó y no exige `clubs`/`stage`/`groups`; apenas aparece cualquier otro documento, exige los tres.
+- El `status` de `knockout` debe calzar con sus rondas: `completed` si todas lo están, `planned` si ninguna empezó, `in-progress` en otro caso.
+- Las ventanas `qf-window`, `sf-window` y `f-window` codifican las políticas aprobadas para 2026 y solo aceptan esa edición.
+
 ---
 
 ## 3. Archivo `2026-clubs.json`

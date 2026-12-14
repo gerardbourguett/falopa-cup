@@ -1,49 +1,70 @@
 ---
-import AboutHeroImage from "../assets/blog-placeholder-about.jpg";
-import Layout from "../layouts/BlogPost.astro";
+import Layout from "../components/Layout.astro";
+import { SITE_TITLE } from "../consts";
 ---
 
 <Layout
-  title="Acerca del proyecto"
-  description="Que es Falopa Cup y como se siguen sus dos titulos no oficiales"
-  pubDate={new Date("March 07 2026")}
-  heroImage={AboutHeroImage}
+  title={`Acerca del proyecto — ${SITE_TITLE}`}
+  description="Qué es Falopa Cup y cómo se siguen sus títulos no oficiales"
   currentPath="/about"
 >
-  <p>
-    Falopa Cup es un seguimiento historico de titulos no oficiales en el futbol
-    chileno. El proyecto nace como juego estadistico: tomar resultados oficiales
-    y reconstruir quien seria el poseedor de un cinturon itinerante partido a
-    partido.
-  </p>
+  <div class="about-page">
+    <section class="page-hero">
+      <div class="hero-inner">
+        <p class="eyebrow">Acerca</p>
+        <h1>El proyecto</h1>
+        <p class="hero-sub">Títulos no oficiales del fútbol chileno, reconstruidos partido a partido.</p>
+      </div>
+    </section>
 
-  <p>El sitio sigue dos titulos:</p>
-  <ul>
-    <li>
-      <strong>Falopa Cup:</strong> el campeon no oficial. Se defiende en cada partido
-      oficial y cambia de manos cuando el poseedor pierde.
-    </li>
-    <li>
-      <strong>Copa REDACTED:</strong> el titulo del mas malo (regla de la tina).
-      Solo cambia si el poseedor gana; si empata o pierde, se lo queda.
-    </li>
-  </ul>
+    <main class="container about-main">
+      <p>
+        Falopa Cup es un seguimiento histórico de títulos no oficiales en el fútbol
+        chileno. El proyecto nace como juego estadístico: tomar resultados oficiales
+        y reconstruir quién sería el poseedor de un cinturón itinerante partido a
+        partido.
+      </p>
 
-  <p>
-    Cada temporada parte con un sembrado inicial y luego se actualiza con los
-    resultados oficiales cargados en el repositorio. Cuando existe una temporada
-    con ramas (cisma), el sitio muestra el tramo comun, las bifurcaciones y sus
-    campeones de rama.
-  </p>
+      <h2>Los títulos</h2>
+      <ul>
+        <li>
+          <strong>Falopa Cup:</strong> el campeón no oficial. Se defiende en cada partido
+          oficial y cambia de manos cuando el poseedor pierde.
+        </li>
+        <li>
+          <strong>Copa REDACTED:</strong> el título del más malo (regla de la tina).
+          Solo cambia si el poseedor gana; si empata o pierde, se lo queda.
+        </li>
+        <li>
+          <strong>Conference League Sudamericana:</strong> torneo continental de
+          fantasía que se juega con los resultados oficiales de los clubes clasificados.
+        </li>
+      </ul>
 
-  <p>
-    Este proyecto es recreativo y estadistico. No representa a ANFP ni a torneos
-    oficiales; busca documentar una narrativa alternativa de resultados de forma
-    transparente y trazable.
-  </p>
+      <p>
+        Cada temporada parte con un sembrado inicial y luego se actualiza con los
+        resultados oficiales cargados en el repositorio. Cuando existe una temporada
+        con ramas (cisma), el sitio muestra el tramo común, las bifurcaciones y sus
+        campeones de rama.
+      </p>
 
-  <p>
-    Si encuentras un partido faltante o un dato incorrecto, puedes abrir un
-    issue o PR en el repositorio para mantener el historial al dia.
-  </p>
+      <p>
+        Este proyecto es recreativo y estadístico. No representa a la ANFP ni a torneos
+        oficiales; busca documentar una narrativa alternativa de resultados de forma
+        transparente y trazable.
+      </p>
+
+      <p>
+        Si encuentras un partido faltante o un dato incorrecto, puedes abrir un
+        issue o PR en el repositorio para mantener el historial al día.
+      </p>
+    </main>
+  </div>
 </Layout>
+
+<style>
+  .about-main { max-width: 720px; padding-block: var(--space-2xl) var(--space-3xl); font-size: 1.05rem; line-height: 1.65; }
+  .about-main h2 { margin: var(--space-xl) 0 var(--space-sm); font-size: 1.8rem; }
+  .about-main ul { padding-left: 1.2rem; }
+  .about-main li + li { margin-top: var(--space-xs); }
+</style>

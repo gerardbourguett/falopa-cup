@@ -341,6 +341,7 @@
     {
       "clubId": "pe-alianza-lima",
       "name": "Alianza Lima",
+      "logo": "/logos/alianza-lima.svg",
       "country": "PE",
       "entryType": "libertadores-f1",
       "conmebolRank": 4,

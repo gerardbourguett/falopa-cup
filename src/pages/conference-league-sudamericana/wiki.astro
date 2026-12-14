@@ -6,14 +6,16 @@ import {
   getClubAccentColor,
   getEntryTypeSportLabel,
 } from '../../lib/tournaments/conference-league-sudamericana/club-visuals';
+import { getConferenceDoc } from '../../lib/tournaments/conference-league-sudamericana/content';
 
 const entries = await getCollection('conference-league-sudamericana');
+const EDITION = 2026;
 
-const clubsDoc = entries.find((e) => e.data.kind === 'clubs')?.data as any;
-const stageDoc = entries.find((e) => e.data.kind === 'stage')?.data as any;
-const groupsDoc = entries.find((e) => e.data.kind === 'groups')?.data as any;
-const windowCutDoc = entries.find((e) => e.data.kind === 'window-cut')?.data as any;
-const knockoutDoc = entries.find((e) => e.data.kind === 'knockout')?.data as any;
+const clubsDoc = getConferenceDoc(entries, 'clubs', EDITION) as any;
+const stageDoc = getConferenceDoc(entries, 'stage', EDITION) as any;
+const groupsDoc = getConferenceDoc(entries, 'groups', EDITION) as any;
+const windowCutDoc = getConferenceDoc(entries, 'window-cut', EDITION) as any;
+const knockoutDoc = getConferenceDoc(entries, 'knockout', EDITION) as any;
 
 const seeds: any[] = clubsDoc?.seeds || [];
 const groups: any[] = groupsDoc?.groups || [];

@@ -5,6 +5,7 @@ import { ChampionCard } from "../components/ChampionCard";
 import HolderChain from "../components/HolderChain.astro";
 import styles from "./_index.module.css";
 import { getCollection } from "astro:content";
+import { getConferenceDoc, getConferenceEditions } from "../lib/tournaments/conference-league-sudamericana/content";
 import { SITE_TITLE, SITE_DESCRIPTION } from "../consts";
 import { getSeasonHolderChain, getSeasonHolderId, selectCurrentSeason } from "../lib/tournament";
 
@@ -97,9 +98,11 @@ const miladNextMatch = latestMilad
   ? getNextPendingMatch(latestMilad.data.matches)
   : null;
 
-const conferenceClubs = conferenceEntries.find((entry) => entry.data.kind === "clubs")?.data as any;
-const conferenceStage = conferenceEntries.find((entry) => entry.data.kind === "stage")?.data as any;
-const conferenceKnockout = conferenceEntries.find((entry) => entry.data.kind === "knockout")?.data as any;
+// La portada muestra la edición más reciente que ya tiene nómina de participantes.
+const conferenceEdition = getConferenceEditions(conferenceEntries, "clubs")[0];
+const conferenceClubs = getConferenceDoc(conferenceEntries, "clubs", conferenceEdition) as any;
+const conferenceStage = getConferenceDoc(conferenceEntries, "stage", conferenceEdition) as any;
+const conferenceKnockout = getConferenceDoc(conferenceEntries, "knockout", conferenceEdition) as any;
 const conferenceFinal = conferenceKnockout?.rounds?.find((round: any) => round.id === "KO-F");
 const conferenceWinnerId = conferenceFinal?.status === "completed" ? conferenceFinal.ties?.[0]?.winnerClubId : null;
 const conferenceWinner = conferenceClubs?.seeds?.find((club: any) => club.clubId === conferenceWinnerId);
@@ -232,12 +235,12 @@ const heroTickerItems = [
       </div>
 
       <div class={styles.conferenceCta}>
-        <div class={styles.conferenceHeader}>{conferenceWinner ? "CAMPEÓN 2026" : "CONFERENCE LEAGUE SUDAMERICANA"}</div>
-        {conferenceWinnerId === "pe-alianza-lima" && (
-          <img class={styles.conferenceChampionLogo} src="/logos/alianza-lima.svg" alt="Escudo de Alianza Lima" width="112" height="140" />
+        <div class={styles.conferenceHeader}>{conferenceWinner ? `CAMPEÓN ${conferenceEdition}` : "CONFERENCE LEAGUE SUDAMERICANA"}</div>
+        {conferenceWinner?.logo && (
+          <img class={styles.conferenceChampionLogo} src={conferenceWinner.logo} alt={`Escudo de ${conferenceWinner.name}`} width="112" height="140" />
         )}
         <div class={styles.conferenceContent}>
-        <h3>Conference League Sudamericana 2026</h3>
+        <h3>Conference League Sudamericana {conferenceEdition}</h3>
         {conferenceWinner ? (
           <p><strong>{conferenceWinner.name}</strong> es el campeón de la Conference League Sudamericana.</p>
         ) : (

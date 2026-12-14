@@ -30,3 +30,6 @@ pnpm-debug.log*
 public/logos/*.exe
 public/logos/*.winmd
 nul
+
+# configuración local de agentes
+.claude/settings.local.json

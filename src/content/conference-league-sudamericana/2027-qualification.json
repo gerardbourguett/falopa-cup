@@ -1,7 +1,7 @@
 {
   "kind": "qualification",
   "edition": 2027,
-  "cutoffDate": "2026-12-06",
+  "cutoffDate": "2026-12-14",
   "titleHolder": {
     "clubId": "pe-alianza-lima",
     "name": "Alianza Lima",
@@ -114,49 +114,52 @@
     {
       "country": "EC",
       "slots": 3,
-      "status": "provisional",
-      "note": "Última fecha el 13 de diciembre: Técnico Universitario u Orense todavía pueden superar a Leones FC.",
+      "status": "confirmed",
+      "note": "Terminó la LigaPro (12 de diciembre). IDV ganó la Copa Ecuador y su cupo pasó a Universidad Católica. Posiciones ordenadas por puntos en la tabla de las tres fases.",
       "clubs": [
-        { "clubId": "ec-deportivo-cuenca", "name": "Deportivo Cuenca", "leaguePosition": 8, "points": 50, "status": "confirmed" },
-        { "clubId": "ec-mushuc-runa", "name": "Mushuc Runa", "leaguePosition": 9, "points": 49, "status": "confirmed" },
-        { "clubId": "ec-leones", "name": "Leones FC", "leaguePosition": 11, "points": 47, "status": "provisional" }
+        { "clubId": "ec-deportivo-cuenca", "name": "Deportivo Cuenca", "leaguePosition": 7, "points": 54, "status": "confirmed" },
+        { "clubId": "ec-mushuc-runa", "name": "Mushuc Runa", "leaguePosition": 9, "points": 50, "status": "confirmed" },
+        { "clubId": "ec-leones", "name": "Leones FC", "leaguePosition": 11, "points": 47, "status": "confirmed" }
       ],
-      "reserves": ["Emelec", "Técnico Universitario"],
+      "reserves": ["Técnico Universitario", "Orense"],
       "sources": [
         { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2026_LigaPro_Serie_A" },
-        { "label": "Primicias", "url": "https://www.primicias.ec/deportes/ligapro/cupos-copa-libertadores-sudamericana-equipos-clubes-plazas-hexagonal-cuadrangular-134938/" }
+        { "label": "Extra", "url": "https://www.extra.ec/noticia/deportes/ligapro-2026-asi-quedo-tabla-final-hexagonal-descenso-170663.html" },
+        { "label": "Primicias, cupos 2027", "url": "https://www.primicias.ec/deportes/ligapro/cupos-equipos-ecuatorianos-torneos-internacionales-copa-libertadores-copa-sudamericana-conmebol-139332/" }
       ]
     },
     {
       "country": "BO",
       "slots": 3,
-      "status": "provisional",
-      "note": "Quedan las fechas 29 y 30 (hasta el 13 de diciembre). Van a copas los 8 primeros; del 7º al 11º puede cambiar el orden.",
+      "status": "confirmed",
+      "note": "Terminó la temporada (fecha 30, 13 de diciembre). Van a copas los 8 primeros: Always Ready y Real Potosí, finalistas de la Copa Bolivia, ya estaban clasificados por liga.",
       "clubs": [
-        { "clubId": "bo-independiente-petrolero", "name": "Independiente Petrolero", "leaguePosition": 9, "points": 35, "status": "provisional" },
-        { "clubId": "bo-blooming", "name": "Blooming", "leaguePosition": 10, "points": 34, "status": "provisional" },
-        { "clubId": "bo-universitario-de-vinto", "name": "Universitario de Vinto", "leaguePosition": 11, "points": 32, "status": "provisional" }
+        { "clubId": "bo-independiente-petrolero", "name": "Independiente Petrolero", "leaguePosition": 9, "points": 38, "status": "confirmed" },
+        { "clubId": "bo-blooming", "name": "Blooming", "leaguePosition": 10, "points": 34, "status": "confirmed" },
+        { "clubId": "bo-universitario-de-vinto", "name": "Universitario de Vinto", "leaguePosition": 11, "points": 32, "status": "confirmed" }
       ],
       "reserves": ["Real Oruro", "San Antonio Bulo Bulo"],
       "sources": [
         { "label": "Wikipedia", "url": "https://es.wikipedia.org/wiki/Primera_Divisi%C3%B3n_de_Bolivia_2026" },
-        { "label": "Diez", "url": "https://diez.bo/futbol/the-strongest-empata-y-sera-bolivia-3-en-la-copa-libertadores-de-2027_1796258077" }
+        { "label": "Wikipedia (inglés)", "url": "https://en.wikipedia.org/wiki/2026_FBF_Divisi%C3%B3n_Profesional" },
+        { "label": "Correo del Sur, Copa Bolivia", "url": "https://correodelsur.com/deporte/20261126/always-ready-empato-con-real-y-es-el-nuevo-monarca-de-la-copa-bolivia.html" }
       ]
     },
     {
       "country": "CO",
       "slots": 3,
-      "status": "provisional",
-      "note": "Depende de la final de la Liga BetPlay 2026-II y de la Copa BetPlay. Dos de Deportivo Cali, Millonarios, Tolima y Medellín (64–65 puntos) irán a copas.",
+      "status": "confirmed",
+      "note": "Los 8 clasificados a copas ya están definidos (Junior, Nacional, Santa Fe, América, Bucaramanga, Once Caldas, Medellín y Deportivo Cali). Las finales de la Liga BetPlay 2026-II y la Copa BetPlay solo cambian a qué copa va cada uno.",
       "clubs": [
-        { "clubId": "co-deportes-tolima", "name": "Deportes Tolima", "leaguePosition": 9, "points": 64, "status": "provisional" },
-        { "clubId": "co-independiente-medellin", "name": "Independiente Medellín", "leaguePosition": 10, "points": 64, "status": "provisional" },
-        { "clubId": "co-aguilas-doradas", "name": "Águilas Doradas", "leaguePosition": 11, "points": 51, "status": "provisional" }
+        { "clubId": "co-millonarios", "name": "Millonarios", "leaguePosition": 9, "points": 65, "status": "confirmed" },
+        { "clubId": "co-deportes-tolima", "name": "Deportes Tolima", "leaguePosition": 10, "points": 64, "status": "confirmed" },
+        { "clubId": "co-aguilas-doradas", "name": "Águilas Doradas", "leaguePosition": 11, "points": 51, "status": "confirmed" }
       ],
       "reserves": ["Internacional de Bogotá", "Deportivo Pasto"],
       "sources": [
         { "label": "Wikipedia", "url": "https://en.wikipedia.org/wiki/2026_Categor%C3%ADa_Primera_A_season" },
-        { "label": "Win Sports", "url": "https://www.winsports.co/futbol-colombiano/noticias/bucaramanga-dio-el-golpe-asi-quedo-la-reclasificacion-en-la-liga-betplay-483776" }
+        { "label": "Publimetro, cupos 2027", "url": "https://www.publimetro.co/deportes/2026/12/09/definidos-los-cupos-a-copas-internacionales-del-fpc-para-2027-millonarios-se-quedo-sin-nada/" },
+        { "label": "Noticias RCN, reclasificación", "url": "https://www.noticiasrcn.com/deportes/reclasificacion-liga-betplay-2026-1082329" }
       ]
     },
     {

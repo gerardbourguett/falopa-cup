@@ -126,7 +126,7 @@ export async function main() {
 
   const reign = getSeasonHolderChain(season).at(-1);
   const holderMatchDate = reign?.since
-    ? new Date(reign.since).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric' })
+    ? new Date(reign.since).toLocaleDateString('es-CL', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })
     : undefined;
 
   process.stderr.write(`\nPoseedor actual: ${holderName}${holderMatchDate ? ` (desde ${holderMatchDate})` : ' (poseedor inicial)'}\n\n`);
